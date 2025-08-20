@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyMCE Editor Example</title>
+  
+  <!-- TinyMCE CDN with valid API key -->
+  <script src="https://cdn.tiny.cloud/1/3g8ddsglj7vf6xkcb5jhb5srj2pfrkzsr8ts31chxuthu4tm/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      tinymce.init({
+        selector: '#mytextarea',
+        height: 300,
+        menubar: true,
+        plugins: [
+          'advlist autolink lists link image charmap print preview anchor',
+          'searchreplace visualblocks code fullscreen',
+          'insertdatetime media table paste code help wordcount'
+        ],
+        toolbar: 'undo redo | formatselect | ' +
+                 'bold italic backcolor | alignleft aligncenter ' +
+                 'alignright alignjustify | bullist numlist outdent indent | ' +
+                 'removeformat | help',
+        content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2>TinyMCE Hello World Editor</h2>
+  
+  <form method="post">
+    <textarea id="mytextarea" name="content">Hello World!</textarea>
+    <br>
+    <button type="submit">Save</button>
+  </form>
+</body>
+</html>
